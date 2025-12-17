@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Sales Reports - WASP Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4"><i class="fas fa-chart-bar me-2"></i>Sales Reports & Analytics</h2>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card border-primary h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-box fa-2x text-primary mb-2"></i>
+                    <h5 class="card-title">Manage Products</h5>
+                    <p class="card-text">Add, edit, and delete products</p>
+                    <a href="{{ url_for('admin') }}" class="btn btn-primary">Go to Products</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-success h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-recycle fa-2x text-success mb-2"></i>
+                    <h5 class="card-title">Recycle Requests</h5>
+                    <p class="card-text">View and manage recycling requests</p>
+                    <a href="{{ url_for('admin_recycle_requests') }}" class="btn btn-success">View Requests</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-info h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-shopping-bag fa-2x text-info mb-2"></i>
+                    <h5 class="card-title">Orders</h5>
+                    <p class="card-text">View and manage customer orders</p>
+                    <a href="{{ url_for('admin_orders') }}" class="btn btn-info">View Orders</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-warning h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-bar fa-2x text-warning mb-2"></i>
+                    <h5 class="card-title">Reports</h5>
+                    <p class="card-text">View sales and analytics</p>
+                    <a href="{{ url_for('admin_reports') }}" class="btn btn-warning">View Reports</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card border-info h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-2x text-info mb-2"></i>
+                    <h5 class="card-title">User Management</h5>
+                    <p class="card-text">View and manage user accounts</p>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-info">Manage Users</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">Total Sales</h5>
+                            <h2 class="mb-0">${{ "%.2f"|format(total_sales) if total_sales is not none else "0.00" }}</h2>
+                        </div>
+                        <i class="fas fa-dollar-sign fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">Total Orders</h5>
+                            <h2 class="mb-0">{{ total_orders if total_orders is not none else "0" }}</h2>
+                        </div>
+                        <i class="fas fa-shopping-cart fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-info shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title">Top Selling Products</h5>
+                            <h2 class="mb-0">{{ top_product_quantities|sum if top_product_quantities else "0" }}</h2>
+                        </div>
+                        <i class="fas fa-chart-line fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Section -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Top Selling Products</h4>
+                </div>
+                <div class="card-body">
+                    <canvas id="topProductsChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-chart-area me-2"></i>Order Status Distribution</h4>
+                </div>
+                <div class="card-body">
+                    <canvas id="orderStatusChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-info text-white">
+                    <h4 class="mb-0"><i class="fas fa-chart-line me-2"></i>Daily Sales (Last 30 Days)</h4>
+                </div>
+                <div class="card-body">
+                    <canvas id="dailySalesChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Parse JSON data
+    const topProductNames = JSON.parse('{{ top_product_names|safe }}');
+    const topProductQuantities = JSON.parse('{{ top_product_quantities|safe }}');
+    const dailySalesDates = JSON.parse('{{ daily_sales_dates|safe }}');
+    const dailySalesAmounts = JSON.parse('{{ daily_sales_amounts|safe }}');
+    const statusCounts = JSON.parse('{{ status_counts|safe }}');
+    const statusLabels = JSON.parse('{{ status_labels|safe }}');
+    
+    // Top Selling Products Chart (Pie Chart)
+    const topProductsCtx = document.getElementById('topProductsChart').getContext('2d');
+    const topProductsChart = new Chart(topProductsCtx, {
+        type: 'pie',
+        data: {
+            labels: topProductNames,
+            datasets: [{
+                data: topProductQuantities,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 205, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                title: {
+                    display: true,
+                    text: 'Top 5 Selling Products by Quantity'
+                }
+            }
+        }
+    });
+    
+    // Order Status Distribution Chart (Doughnut Chart)
+    const orderStatusCtx = document.getElementById('orderStatusChart').getContext('2d');
+    const orderStatusChart = new Chart(orderStatusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusCounts,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 205, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                title: {
+                    display: true,
+                    text: 'Order Status Distribution'
+                }
+            }
+        }
+    });
+    
+    // Daily Sales Chart (Line Chart)
+    const dailySalesCtx = document.getElementById('dailySalesChart').getContext('2d');
+    const dailySalesChart = new Chart(dailySalesCtx, {
+        type: 'line',
+        data: {
+            labels: dailySalesDates,
+            datasets: [{
+                label: 'Daily Sales ($)',
+                data: dailySalesAmounts,
+                fill: false,
+                borderColor: 'rgba(54, 162, 235, 1)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: 'Daily Sales Trend'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

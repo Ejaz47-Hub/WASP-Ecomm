@@ -1,0 +1,7957 @@
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Reduce animation conflicts for admin panel */
+#products-table .fade-in {
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.fade-in:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.fade-in:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.fade-in:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.fade-in:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.fade-in:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Navbar */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* Cards */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card {
+    position: relative;
+}
+
+.product-image {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.03);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-success:hover {
+    background-color: #1e7e34;
+    border-color: #1e7e34;
+    transform: translateY(-2px);
+}
+
+/* Product Badge */
+.product-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Avatar */
+.avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+}
+
+/* Footer */
+footer a {
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #007bff !important;
+}
+
+/* Form Styles */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+/* Login/Signup Cards */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Admin Panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    font-weight: 600;
+}
+
+/* Cart Styles */
+.cart-item {
+    transition: background-color 0.3s ease;
+}
+
+.cart-item:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Recycle Page */
+.recycle-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(40, 167, 69, 0.1);
+    border-radius: 50%;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Modern Form Elements */
+.form-control {
+    background-color: #fff;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* New Edit Product Section Styles */
+#edit-product-section {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+#edit-product-section .card {
+    border: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+#edit-product-section .card-header {
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+#edit-product-section .card-body {
+    padding: 1.5rem;
+}
+
+#edit-product-section .form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+#edit-product-section .img-fluid {
+    max-height: 200px;
+    object-fit: cover;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+}
+
+#edit-product-section .img-fluid:hover {
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#edit-product-section .btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+#edit-product-section .btn i {
+    margin-right: 5px;
+}
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+
+    #edit-product-section .img-fluid {
+        max-height: 150px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Properly close the file */
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Add any other missing closing braces here if needed */
+
+/* End of file */
+
+/* Properly close the file */
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* End of file */
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Restored edit modal styles for product editing functionality */
+
+/* Modern Edit Product Modal Specific Styles - Fixed z-index and positioning */
+#editProductModal {
+    z-index: 1050 !important;
+}
+
+#editProductModal .modal-dialog {
+    z-index: 1051 !important;
+    max-width: 1200px;
+    margin: 1.75rem auto;
+}
+
+#editProductModal .modal-content {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 1052 !important;
+    pointer-events: auto;
+}
+
+#editProductModal .modal-header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border-bottom: none;
+    padding: 1.5rem;
+    z-index: 1053 !important;
+}
+
+#editProductModal .modal-body {
+    padding: 0;
+    position: relative;
+    z-index: 1053 !important;
+    pointer-events: auto;
+}
+
+#editProductModal .product-preview-section {
+    background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    position: relative;
+    z-index: 1053 !important;
+}
+
+#editProductModal .product-preview-container {
+    position: relative;
+    margin-bottom: 1.5rem;
+    z-index: 1054 !important;
+}
+
+#editProductModal #edit-product-image-preview {
+    border-radius: 15px;
+    border: 4px solid white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    max-height: 250px;
+    object-fit: cover;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: 100%;
+    z-index: 1055 !important;
+}
+
+#editProductModal #edit-product-image-preview:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    z-index: 1056 !important;
+}
+
+#editProductModal .camera-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1057 !important;
+}
+
+#editProductModal .camera-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+#editProductModal .form-section {
+    padding: 2rem;
+    position: relative;
+    z-index: 1053 !important;
+}
+
+#editProductModal .form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.7rem;
+}
+
+#editProductModal .form-control {
+    padding: 12px 20px;
+    border: 2px solid #e1e5eb;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+    position: relative;
+    z-index: 1054 !important;
+    background-color: #fff;
+}
+
+#editProductModal .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.3rem rgba(0, 123, 255, 0.15);
+    background-color: #fff;
+}
+
+#editProductModal .form-control.rounded-pill {
+    padding: 12px 20px;
+}
+
+#editProductModal .input-group-text {
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+#editProductModal .btn-sm {
+    padding: 8px 15px;
+    font-weight: 600;
+    pointer-events: auto;
+}
+
+#editProductModal .btn-outline-primary {
+    border-width: 2px;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+#editProductModal .btn-outline-primary:hover {
+    border-width: 2px;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+#editProductModal .btn-outline-secondary {
+    border-width: 2px;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+}
+
+#editProductModal .btn-outline-secondary:hover {
+    border-width: 2px;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.2);
+}
+
+#editProductModal textarea.form-control {
+    border-radius: 12px;
+}
+
+#editProductModal .modal-footer {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1053 !important;
+}
+
+#editProductModal .btn-delete {
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+    pointer-events: auto;
+}
+
+#editProductModal .btn-delete:hover {
+    box-shadow: 0 6px 15px rgba(220, 53, 69, 0.3);
+}
+
+#editProductModal .btn-cancel {
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.2);
+    pointer-events: auto;
+}
+
+#editProductModal .btn-cancel:hover {
+    box-shadow: 0 6px 15px rgba(108, 117, 125, 0.3);
+}
+
+#editProductModal .btn-save {
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+    pointer-events: auto;
+}
+
+#editProductModal .btn-save:hover {
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Modern Edit Product Icon Styles */
+.edit-btn {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+    background: linear-gradient(135deg, #0056b3, #004085);
+}
+
+.edit-btn:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 3px rgba(0, 123, 255, 0.3);
+}
+
+.edit-btn i {
+    font-size: 14px;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(220, 53, 69, 0.3);
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.4);
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+}
+
+.delete-btn:active {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 2px 3px rgba(220, 53, 69, 0.3);
+}
+
+.delete-btn i {
+    font-size: 14px;
+}
+
+/* Action Buttons Container */
+.table-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Enhanced Product Table */
+#products-table tr {
+    transition: all 0.3s ease;
+}
+
+#products-table tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* End of file */
+#editProductModal .btn-save {
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+#editProductModal .btn-save:hover {
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+
+    #editProductModal .modal-dialog {
+        margin: 0.5rem;
+        max-width: 100%;
+    }
+
+    #editProductModal .product-preview-section {
+        padding: 1rem;
+    }
+
+    #editProductModal .form-section {
+        padding: 1rem;
+    }
+}
+
+/* End of file */
+
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #004085);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+    border: none;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #1e7e34, #155724);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    border: none;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #a71d2a);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d, #545b62);
+    border: none;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #545b62, #495057);
+    transform: translateY(-2px);
+}
+
+/* Modern Modal Footer */
+.modal-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+}
+
+/* Enhanced Table Styles */
+.table {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Remove conflicting shadows from admin panel */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* Modern Dashboard Cards */
+.card.border-primary {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8f9ff);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 123, 255, 0.2);
+}
+
+.card.border-success {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fff9);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-success:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 167, 69, 0.2);
+}
+
+.card.border-info {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #f8fcff);
+    box-shadow: 0 5px 15px rgba(23, 162, 184, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-info:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 162, 184, 0.2);
+}
+
+.card.border-warning {
+    border: none !important;
+    background: linear-gradient(135deg, #ffffff, #fffdf8);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card.border-warning:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 193, 7, 0.2);
+}
+
+.card .card-body {
+    padding: 1.5rem;
+}
+
+.card .card-body i {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-body i {
+    transform: scale(1.1);
+}
+
+/* Gradient Headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+/* Modern Admin Panel Styles */
+/* Removed all edit modal styles since the modal has been removed */
+
+/* Responsive Admin Panel */
+@media (max-width: 768px) {
+    .hero-section {
+        text-align: center;
+    }
+
+    .hero-section .btn {
+        margin: 5px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .login-card {
+        margin: 15px;
+    }
+}
+
+/* Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* Badges */
+.badge {
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+}
+
+/* Modals - Fixed z-index and positioning issues */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000 !important;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    outline: 0;
+}
+
+.modal.show {
+    display: block;
+}
+
+.modal-dialog {
+    position: relative;
+    width: auto;
+    margin: 0.5rem;
+    pointer-events: none;
+    z-index: 10001 !important;
+}
+
+.modal-dialog.modal-xl {
+    max-width: 1140px;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    pointer-events: auto;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    outline: 0;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    z-index: 10002 !important;
+}
+
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out;
+    transform: translate(0, -50px);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid #dee2e6;
+    border-top-left-radius: calc(0.3rem - 1px);
+    border-top-right-radius: calc(0.3rem - 1px);
+}
+
+.modal-body {
+    position: relative;
+    flex: 1 1 auto;
+    padding: 1rem;
+}
+
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.75rem;
+    border-top: 1px solid #dee2e6;
+    border-bottom-right-radius: calc(0.3rem - 1px);
+    border-bottom-left-radius: calc(0.3rem - 1px);
+}
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999 !important;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+}
+
+.modal-backdrop.fade {
+    opacity: 0;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+/* Form Elements - Simplified */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #e1e5eb;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    color: #495057;
+    position: relative;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff;
+    color: #495057;
+    outline: 0;
+}
+
+.form-control.rounded-pill {
+    border-radius: 50px;
+}
+
+.form-control.rounded-pill:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: #e9ecef;
+    opacity: 1;
+}
+
+.form-control::placeholder {
+    color: #6c757d;
+    opacity: 1;
+}
+
+.input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e1e5eb;
+}
+
+.input-group-text.rounded-pill {
+    border-radius: 50px 0 0 50px;
+}
+
+.form-label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Ensure modal form elements work properly */
+.modal .form-control {
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .input-group-text {
+    pointer-events: auto;
+}
+
+/* Modern Admin Panel Enhancements */
+.admin-dashboard-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.admin-dashboard-card .card-header {
+    border-bottom: none;
+    padding: 1.25rem 1.5rem;
+}
+
+.admin-dashboard-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Enhanced Product Preview in Edit Modal */
+#edit-product-image-preview {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+#edit-product-image-preview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Modern Form Elements */
+.modal .form-control {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    pointer-events: auto;
+    user-select: auto;
+    -webkit-user-select: auto;
+}
+
+.modal .form-control:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+.modal .form-control.rounded-pill {
+    background-color: #f8f9fa;
+}
+
+.modal .form-control.rounded-pill:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.15);
+}
+
+/* Enhanced Input Groups */
+.input-group-text {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 500;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 10px 20px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}

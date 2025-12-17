@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Recycle Bottles - WASP{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-lg mt-5 fade-in">
+                <div class="card-header bg-gradient-primary text-white py-4">
+                    <h2 class="text-center mb-0"><i class="fas fa-recycle me-2"></i>Bottle Recycling Program</h2>
+                    <p class="text-center mb-0 mt-2">Help us protect the environment by recycling your used bottles</p>
+                </div>
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <div class="recycle-icon mx-auto mb-4">
+                            <i class="fas fa-recycle fa-3x text-success"></i>
+                        </div>
+                        <h4 class="mb-3">Join Our Eco-Friendly Initiative</h4>
+                        <p class="lead">Submit your used water bottles for recycling and help reduce environmental waste.</p>
+                    </div>
+                    
+                    <form id="recycle-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label for="name" class="form-label fw-bold">Full Name</label>
+                                    <input type="text" class="form-control form-control-lg" id="name" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label for="email" class="form-label fw-bold">Email Address</label>
+                                    <input type="email" class="form-control form-control-lg" id="email" placeholder="Enter your email" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label fw-bold">Phone Number</label>
+                                    <input type="tel" class="form-control form-control-lg" id="phone" placeholder="Enter your phone number" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="form-group">
+                                    <label for="bottles_count" class="form-label fw-bold">Number of Bottles</label>
+                                    <input type="number" class="form-control form-control-lg" id="bottles_count" min="1" placeholder="How many bottles?" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-group">
+                                <label for="address" class="form-label fw-bold">Pickup Address</label>
+                                <textarea class="form-control form-control-lg" id="address" rows="3" placeholder="Enter your full address for pickup" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-group">
+                                <label for="message" class="form-label fw-bold">Additional Message (Optional)</label>
+                                <textarea class="form-control form-control-lg" id="message" rows="3" placeholder="Any special instructions or notes"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg py-3">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Recycling Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light py-4">
+                    <div class="text-center">
+                        <h5 class="mb-3"><i class="fas fa-info-circle me-2"></i>How It Works</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="feature-icon bg-success text-white rounded-circle mx-auto mb-2">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <p class="mb-0 fw-bold">1. Submit Request</p>
+                                <small class="text-muted">Fill out the form above</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-2">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <p class="mb-0 fw-bold">2. We Contact You</p>
+                                <small class="text-muted">We'll call to schedule pickup</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="feature-icon bg-info text-white rounded-circle mx-auto mb-2">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <p class="mb-0 fw-bold">3. Free Pickup</p>
+                                <small class="text-muted">We'll collect your bottles</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="successModalLabel">Request Submitted!</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center py-5">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle fa-4x text-success"></i>
+                </div>
+                <h4 class="mb-3">Thank You for Recycling!</h4>
+                <p class="mb-0">We've received your request and will contact you shortly to arrange pickup.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success w-100" data-bs-dismiss="modal">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - WASP{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card card fade-in">
+        <div class="card-header bg-success text-white text-center py-4">
+            <h3><i class="fas fa-user-plus me-2"></i>Create Account</h3>
+            <p class="mb-0">Join our community today</p>
+        </div>
+        <div class="card-body p-4">
+            {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            <form method="POST">
+                <div class="form-group mb-4">
+                    <label for="name" class="form-label fw-bold">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control form-control-lg" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="form-group mb-4">
+                    <label for="email" class="form-label fw-bold">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group mb-4">
+                    <label for="password" class="form-label fw-bold">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Create a password" required>
+                    </div>
+                </div>
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="is_admin" name="is_admin">
+                    <label class="form-check-label" for="is_admin">
+                        Sign up as Administrator
+                    </label>
+                </div>
+                <div class="d-grid mb-4">
+                    <button type="submit" class="btn btn-success btn-lg py-3">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </button>
+                </div>
+            </form>
+            <div class="text-center">
+                <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}" class="text-success">Login</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

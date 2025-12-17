@@ -1,0 +1,485 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details - WASP Admin{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin') }}">Admin</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('admin_orders') }}">Orders</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Order Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4"><i class="fas fa-receipt me-2"></i>Order Details</h2>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% else %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-gradient-primary text-white">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h4 class="mb-0">Order #{{ order._id[:8] if order._id else 'Unknown' }}</h4>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <span class="h5 mb-0">
+                                <select class="form-select d-inline-block w-auto status-select" data-order-id="{{ order._id }}">
+                                    <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Pending</option>
+                                    <option value="confirmed" {% if order.status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                                    <option value="shipped" {% if order.status == 'shipped' %}selected{% endif %}>Shipped</option>
+                                    <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>Delivered</option>
+                                </select>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <!-- Order Information -->
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-info-circle me-2"></i>Order Information</h5>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Order ID:</strong></td>
+                    <td>{{ order._id if order._id else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Order Date:</strong></td>
+                                    <td>{{ order.created_at_str if order.created_at_str else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Last Updated:</strong></td>
+                                    <td>{{ order.updated_at_str if order.updated_at_str else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Status:</strong></td>
+                                    <td>
+                                        {% if order.status == 'pending' %}
+                                            <span class="badge bg-warning">Pending</span>
+                                        {% elif order.status == 'confirmed' %}
+                                            <span class="badge bg-primary">Confirmed</span>
+                                        {% elif order.status == 'shipped' %}
+                                            <span class="badge bg-info">Shipped</span>
+                                        {% elif order.status == 'delivered' %}
+                                            <span class="badge bg-success">Delivered</span>
+                                        {% elif order.status %}
+                                            <span class="badge bg-secondary">{{ order.status }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Status not set</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Delivery Time:</strong></td>
+                                    <td>
+                                        {% if order.delivery_time_days is defined %}
+                                            {{ order.delivery_time_days }} days, {{ order.delivery_time_hours }} hours
+                                        {% elif order.estimated_delivery_days is defined %}
+                                            Est. {{ order.estimated_delivery_days }} days
+                                        {% else %}
+                                            <span class="text-muted">Not available</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <!-- Customer Information -->
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-user me-2"></i>Customer Information</h5>
+                            {% if user %}
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><strong>Name:</strong></td>
+                                    <td>{{ user.name if user.name else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email:</strong></td>
+                                    <td>{{ user.email if user.email else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>User ID:</strong></td>
+                                    <td>{{ user._id if user._id else 'N/A' }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Member Since:</strong></td>
+                                    <td>
+                                        {% if user.created_at_str %}
+                                            {{ user.created_at_str }}
+                                        {% elif user.created_at %}
+                                            {{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'N/A' }}
+                                        {% else %}
+                                            <span class="text-muted">N/A</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
+                            {% else %}
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Customer information not available.
+                                <br>
+                                <small>User ID in order: {{ order.user_id if order.user_id else 'None' }}</small>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Shipping Information -->
+                        <div class="col-md-4">
+                            <h5><i class="fas fa-truck me-2"></i>Shipping Information</h5>
+                            <p class="mb-1"><strong>Shipping Address:</strong></p>
+                            <address class="mb-3">
+                                {% if order.shipping_info %}
+                                    {{ order.shipping_info.first_name if order.shipping_info.first_name else '' }} {{ order.shipping_info.last_name if order.shipping_info.last_name else '' }}<br>
+                                    {{ order.shipping_info.address if order.shipping_info.address else '' }}<br>
+                                    {{ order.shipping_info.city if order.shipping_info.city else '' }}, {{ order.shipping_info.state if order.shipping_info.state else '' }} {{ order.shipping_info.zip_code if order.shipping_info.zip_code else '' }}<br>
+                                    {{ order.shipping_info.country if order.shipping_info.country else '' }}<br>
+                                    Phone: {{ order.shipping_info.phone if order.shipping_info.phone else 'N/A' }}
+                                {% else %}
+                                    John Doe<br>
+                                    123 Main Street<br>
+                                    New York, NY 10001<br>
+                                    United States<br>
+                                    Phone: (555) 123-4567
+                                {% endif %}
+                            </address>
+                            
+                            <p class="mb-1"><strong>Estimated Delivery:</strong></p>
+                            <p class="mb-0">
+                                {% if order.status == 'delivered' %}
+                                    <span class="text-success">Delivered</span>
+                                {% elif order.status == 'shipped' %}
+                                    <span class="text-info">2-3 business days</span>
+                                {% elif order.status == 'confirmed' %}
+                                    <span class="text-primary">3-5 business days</span>
+                                {% else %}
+                                    <span class="text-warning">5-7 business days</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Order Items -->
+                    <h5><i class="fas fa-box me-2"></i>Ordered Products</h5>
+                    {% if order.order_items and order.order_items|length > 0 %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Description</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in order.order_items %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="{{ item.image_url if item.image_url else 'https://placehold.co/60x60?text=Product' }}" alt="{{ item.name if item.name else 'Product' }}" class="img-fluid rounded me-3" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.src='https://placehold.co/60x60?text=Product';">
+                                            <div>
+                                                <h6 class="mb-0">{{ item.name if item.name else 'Unnamed Product' }}</h6>
+                                                <small class="text-muted">
+                                                    {% if item.capacity %}{{ item.capacity }}{% endif %}
+                                                    {% if item.material %}{% if item.capacity %} | {% endif %}{{ item.material }}{% endif %}
+                                                    {% if item.color %}{% if item.capacity or item.material %} | {% endif %}{{ item.color }}{% endif %}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <small>{{ item.description if item.description else 'No description available' }}</small>
+                                    </td>
+                                    <td>${{ "%.2f"|format(item.price) if item.price else '0.00' }}</td>
+                                    <td>{{ item.quantity if item.quantity else '0' }}</td>
+                                    <td>${{ "%.2f"|format((item.price if item.price else 0) * (item.quantity if item.quantity else 0)) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No items found in this order.
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Order Summary -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-route me-2"></i>Order Tracking</h5>
+                            <div class="tracking-container bg-light p-4 rounded">
+                                <div class="tracking-step {% if order.status in ['pending', 'confirmed', 'shipped', 'delivered'] %}active{% endif %}">
+                                    <div class="tracking-icon bg-warning text-white rounded-circle d-flex align-items-center justify-content-center mb-2">
+                                        <i class="fas fa-clipboard-list"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Order Placed</h6>
+                                        <small class="text-muted">{{ order.created_at_str if order.created_at_str else 'N/A' }}</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="tracking-step {% if order.status in ['confirmed', 'shipped', 'delivered'] %}active{% endif %}">
+                                    <div class="tracking-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-2">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Order Confirmed</h6>
+                                        <small class="text-muted">Processing the order</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="tracking-step {% if order.status in ['shipped', 'delivered'] %}active{% endif %}">
+                                    <div class="tracking-icon bg-info text-white rounded-circle d-flex align-items-center justify-content-center mb-2">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Order Shipped</h6>
+                                        <small class="text-muted">On the way to customer</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="tracking-step {% if order.status == 'delivered' %}active{% endif %}">
+                                    <div class="tracking-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-2">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Order Delivered</h6>
+                                        <small class="text-muted">Delivered to customer</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0"><i class="fas fa-file-invoice me-2"></i>Order Summary</h5>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td>Subtotal:</td>
+                                            <td class="text-end">${{ "%.2f"|format(order.total_price) if order.total_price else '0.00' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Shipping:</td>
+                                            <td class="text-end">FREE</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tax:</td>
+                                            <td class="text-end">$0.00</td>
+                                        </tr>
+                                        <tr class="border-top">
+                                            <td><strong>Total:</strong></td>
+                                            <td class="text-end"><strong>${{ "%.2f"|format(order.total_price) if order.total_price else '0.00' }}</strong></td>
+                                        </tr>
+                                    </table>
+                                    
+                                    <div class="mt-3">
+                                        <button class="btn btn-primary w-100">
+                                            <i class="fas fa-print me-2"></i>Print Invoice
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Order Details -->
+                            <div class="card mt-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Delivery Timeline</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <small class="text-muted">Order Placed</small><br>
+                                            <strong>{{ order.created_at_str if order.created_at_str else 'N/A' }}</strong>
+                                        </li>
+                                        {% if order.updated_at_str %}
+                                        <li class="list-group-item">
+                                            <small class="text-muted">Last Updated</small><br>
+                                            <strong>{{ order.updated_at_str }}</strong>
+                                        </li>
+                                        {% endif %}
+                                        <li class="list-group-item">
+                                            <small class="text-muted">
+                                                {% if order.status == 'delivered' %}
+                                                    Actual Delivery Time
+                                                {% else %}
+                                                    Estimated Delivery
+                                                {% endif %}
+                                            </small><br>
+                                            <strong>
+                                                {% if order.status == 'delivered' and order.delivery_time_days is defined %}
+                                                    {{ order.delivery_time_days }} days, {{ order.delivery_time_hours }} hours
+                                                {% elif order.estimated_delivery_str %}
+                                                    {{ order.estimated_delivery_str }}
+                                                {% else %}
+                                                    Not available
+                                                {% endif %}
+                                            </strong>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.tracking-container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.tracking-container::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #dee2e6;
+    z-index: 1;
+}
+
+.tracking-step {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-width: 120px;
+    padding: 0 10px;
+}
+
+.tracking-step .tracking-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tracking-step.active .tracking-icon {
+    background-color: #28a745 !important;
+}
+
+.tracking-step:not(.active) .tracking-icon {
+    background-color: #6c757d !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .tracking-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .tracking-container::before {
+        display: none;
+    }
+    
+    .tracking-step {
+        margin-bottom: 1rem;
+        width: 100%;
+        max-width: none;
+        text-align: left;
+        display: flex;
+        align-items: center;
+    }
+    
+    .tracking-step .tracking-icon {
+        margin: 0 15px 0 0;
+    }
+    
+    .tracking-step div:last-child {
+        text-align: left;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Status update functionality
+    const statusSelect = document.querySelector('.status-select');
+    if (statusSelect) {
+        statusSelect.addEventListener('change', function() {
+            const orderId = this.getAttribute('data-order-id');
+            const newStatus = this.value;
+            
+            // Add loading state
+            const originalText = this.innerHTML;
+            this.innerHTML = '<option>Loading...</option>';
+            this.disabled = true;
+            
+            fetch(`/api/admin/order/${orderId}/status`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+                    alertDiv.style = 'top: 20px; right: 20px; z-index: 9999;';
+                    alertDiv.innerHTML = `
+                        Status updated successfully!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    `;
+                    document.body.appendChild(alertDiv);
+                    
+                    // Remove alert after 3 seconds
+                    setTimeout(() => {
+                        alertDiv.remove();
+                        // Reload the page to show updated tracking
+                        location.reload();
+                    }, 3000);
+                } else {
+                    alert('Error updating status: ' + (data.error || 'Unknown error'));
+                    // Reset to previous value
+                    this.value = this.dataset.previousValue || 'pending';
+                }
+                this.innerHTML = originalText;
+                this.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error updating status: ' + error.message);
+                // Reset to previous value
+                this.value = this.dataset.previousValue || 'pending';
+                this.innerHTML = originalText;
+                this.disabled = false;
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

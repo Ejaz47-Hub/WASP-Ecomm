@@ -1,0 +1,8 @@
+Requirement already satisfied: Flask in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (2.3.2)
+Requirement already satisfied: Werkzeug>=2.3.3 in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from Flask) (2.3.4)
+Requirement already satisfied: Jinja2>=3.1.2 in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from Flask) (3.1.6)
+Requirement already satisfied: itsdangerous>=2.1.2 in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from Flask) (2.2.0)
+Requirement already satisfied: click>=8.1.3 in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from Flask) (8.3.1)
+Requirement already satisfied: blinker>=1.6.2 in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from Flask) (1.9.0)
+Requirement already satisfied: colorama in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from click>=8.1.3->Flask) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\ejaz ahmed\appdata\local\programs\python\python314\lib\site-packages (from Jinja2>=3.1.2->Flask) (3.0.3)

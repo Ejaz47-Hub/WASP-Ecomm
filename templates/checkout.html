@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - WASP{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ url_for('cart_page') }}">Cart</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4"><i class="fas fa-credit-card me-2"></i>Checkout</h2>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h4 class="mb-0">Shipping Information</h4>
+                </div>
+                <div class="card-body">
+                    <form id="checkout-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="first_name" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="last_name" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ session.user_email if session.user_email else '' }}" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Street Address *</label>
+                            <input type="text" class="form-control" id="address" name="address" placeholder="1234 Main St" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="city" class="form-label">City *</label>
+                                <input type="text" class="form-control" id="city" name="city" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="state" class="form-label">State *</label>
+                                <input type="text" class="form-control" id="state" name="state" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="zip_code" class="form-label">Zip Code *</label>
+                                <input type="text" class="form-control" id="zip_code" name="zip_code" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="country" class="form-label">Country *</label>
+                                <select class="form-select" id="country" name="country" required>
+                                    <option value="">Choose...</option>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="FR">France</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h4 class="mb-0">Payment Information</h4>
+                </div>
+                <div class="card-body">
+                    <form id="payment-form">
+                        <div class="mb-3">
+                            <label for="card_name" class="form-label">Name on Card *</label>
+                            <input type="text" class="form-control" id="card_name" name="card_name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="card_number" class="form-label">Card Number *</label>
+                            <input type="text" class="form-control" id="card_number" name="card_number" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="expiry_date" class="form-label">Expiry Date *</label>
+                                <input type="text" class="form-control" id="expiry_date" name="expiry_date" placeholder="MM/YY" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="cvv" class="form-label">CVV *</label>
+                                <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Order Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div id="order-summary">
+                        <!-- Order summary will be loaded here -->
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total:</span>
+                        <span class="text-primary">$<span id="order-total">0.00</span></span>
+                    </div>
+                    
+                    <button id="place-order-btn" class="btn btn-success w-100 mt-3 py-2">
+                        <i class="fas fa-shopping-bag me-2"></i>Place Order
+                    </button>
+                    
+                    <a href="{{ url_for('cart_page') }}" class="btn btn-outline-primary w-100 mt-2 py-2">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load order summary
+    fetch('/api/cart')
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const orderSummary = document.getElementById('order-summary');
+            let html = '';
+            
+            data.cart_items.forEach(item => {
+                html += `
+                <div class="d-flex justify-content-between mb-2">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+                `;
+            });
+            
+            html += `
+            <div class="d-flex justify-content-between mb-2">
+                <span>Subtotal:</span>
+                <span>$${data.total_price.toFixed(2)}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Shipping:</span>
+                <span>FREE</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Tax:</span>
+                <span>$${(data.total_price * 0.08).toFixed(2)}</span>
+            </div>
+            `;
+            
+            orderSummary.innerHTML = html;
+            document.getElementById('order-total').textContent = (data.total_price * 1.08).toFixed(2);
+        }
+    })
+    .catch(error => {
+        console.error('Error loading order summary:', error);
+    });
+    
+    // Place order button
+    document.getElementById('place-order-btn').addEventListener('click', function() {
+        // Validate forms
+        const checkoutForm = document.getElementById('checkout-form');
+        const paymentForm = document.getElementById('payment-form');
+        
+        if (!checkoutForm.checkValidity() || !paymentForm.checkValidity()) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        // Collect form data
+        const formData = new FormData();
+        
+        // Shipping information
+        formData.append('first_name', document.getElementById('first_name').value);
+        formData.append('last_name', document.getElementById('last_name').value);
+        formData.append('email', document.getElementById('email').value);
+        formData.append('phone', document.getElementById('phone').value);
+        formData.append('address', document.getElementById('address').value);
+        formData.append('city', document.getElementById('city').value);
+        formData.append('state', document.getElementById('state').value);
+        formData.append('zip_code', document.getElementById('zip_code').value);
+        formData.append('country', document.getElementById('country').value);
+        
+        // Payment information
+        formData.append('card_name', document.getElementById('card_name').value);
+        formData.append('card_number', document.getElementById('card_number').value);
+        formData.append('expiry_date', document.getElementById('expiry_date').value);
+        formData.append('cvv', document.getElementById('cvv').value);
+        
+        // Add loading state
+        const button = this;
+        const originalText = button.innerHTML;
+        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+        button.disabled = true;
+        
+        // Send checkout request
+        fetch('/api/checkout', {
+            method: 'POST',
+            body: JSON.stringify({
+                shipping_info: {
+                    first_name: document.getElementById('first_name').value,
+                    last_name: document.getElementById('last_name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    zip_code: document.getElementById('zip_code').value,
+                    country: document.getElementById('country').value
+                },
+                payment_info: {
+                    card_name: document.getElementById('card_name').value,
+                    card_number: document.getElementById('card_number').value,
+                    expiry_date: document.getElementById('expiry_date').value,
+                    cvv: document.getElementById('cvv').value
+                }
+            }),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                alert('Order placed successfully! Thank you for your purchase.');
+                // Redirect to order confirmation page
+                window.location.href = `/order/${data.order_id}`;
+            } else {
+                alert('Error placing order: ' + (data.error || 'Unknown error'));
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error placing order: ' + error.message);
+            button.innerHTML = originalText;
+            button.disabled = false;
+        });
+    });
+});
+</script>
+{% endblock %}
